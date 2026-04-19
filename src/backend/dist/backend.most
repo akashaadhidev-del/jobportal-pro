@@ -1,0 +1,145 @@
+// Version: 1.0.0
+type ApplicationId__52996827 = ApplicationId__702901380;
+type ApplicationId__702901380 = Nat;
+type ApplicationStatus__289152660 = ApplicationStatus__511886962;
+type ApplicationStatus__511886962 =
+  {#Applied; #Hired; #Interviewed; #Offered; #Rejected; #Reviewed};
+type Application__206602644 = Application__678882009;
+type Application__678882009 =
+  {
+    appliedAt : Timestamp__1056154367;
+    id : ApplicationId__52996827;
+    jobId : JobId__493223341;
+    var notes : Text;
+    seekerId : UserId__786370870;
+    var status : ApplicationStatus__289152660;
+    var updatedAt : Timestamp__1056154367
+  };
+type CategoryId__14729845 = Nat;
+type CategoryId__588663317 = CategoryId__14729845;
+type Category__425461354 = {id : CategoryId__588663317; name : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EmployerProfile__202695636 = EmployerProfile__716138234;
+type EmployerProfile__716138234 =
+  {
+    var companyDescription : Text;
+    var companyLogo : Text;
+    var companyName : Text;
+    var location : Text;
+    userId : UserId__423380635;
+    var website : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type JobId__339598917 = Nat;
+type JobId__493223341 = JobId__339598917;
+type JobId__567733654 = JobId__339598917;
+type JobStatus__357834694 = {#Active; #Closed};
+type JobStatus__374926235 = JobStatus__357834694;
+type JobType__229172236 = JobType__901735504;
+type JobType__901735504 = {#FullTime; #PartTime; #Remote};
+type Job__848768964 =
+  {
+    var category : Text;
+    var company : Text;
+    var companyLogo : Text;
+    var description : Text;
+    employerId : UserId__967865204;
+    id : JobId__567733654;
+    var jobType : JobType__229172236;
+    var location : Text;
+    postedAt : Timestamp__838678315;
+    var salaryMax : Nat;
+    var salaryMin : Nat;
+    var status : JobStatus__374926235;
+    var title : Text
+  };
+type Job__890229052 = Job__848768964;
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Role__300349085 = {#Admin; #Employer; #JobSeeker};
+type Role__717780527 = Role__300349085;
+type SavedJob__15001804 = SavedJob__643250312;
+type SavedJob__643250312 =
+  {
+    jobId : JobId__493223341;
+    savedAt : Timestamp__1056154367;
+    seekerId : UserId__786370870
+  };
+type SeekerProfile__382316117 = SeekerProfile__434610884;
+type SeekerProfile__434610884 =
+  {
+    var bio : Text;
+    var location : Text;
+    var resumeUrl : Text;
+    var skills : [Text];
+    userId : UserId__423380635
+  };
+type Timestamp__1056154367 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__778030842 = Timestamp__301639476;
+type Timestamp__838678315 = Timestamp__301639476;
+type UserId__1043627770 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserId__423380635 = UserId__158757552;
+type UserId__786370870 = UserId__158757552;
+type UserId__967865204 = UserId__158757552;
+type User__314921034 = User__98118558;
+type User__98118558 =
+  {
+    createdAt : Timestamp__778030842;
+    var email : Text;
+    id : UserId__1043627770;
+    var isActive : Bool;
+    var name : Text;
+    var role : Role__717780527
+  };
+actor {
+  stable var _nextAppId : Nat;
+  stable var _nextJobId : Nat;
+  stable applications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Application__206602644]];
+      var elementIndex : Nat__490723111
+    };
+  stable categories :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Category__425461354]];
+      var elementIndex : Nat__490723111
+    };
+  stable employerProfiles :
+    {
+      var root : Node__46230540<UserId__423380635, EmployerProfile__202695636>;
+      var size : Nat__490723111
+    };
+  stable jobs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Job__890229052]];
+      var elementIndex : Nat__490723111
+    };
+  stable savedJobs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SavedJob__15001804]];
+      var elementIndex : Nat__490723111
+    };
+  stable seedEndId : Nat;
+  stable seekerProfiles :
+    {
+      var root : Node__46230540<UserId__423380635, SeekerProfile__382316117>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__314921034]];
+      var elementIndex : Nat__490723111
+    }
+};

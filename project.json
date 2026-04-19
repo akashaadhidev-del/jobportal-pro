@@ -1,0 +1,23 @@
+{
+  "overview": "A fully functional Job Portal web app with role-based dashboards for Job Seekers, Employers, and Admins. Features dark-themed UI inspired by LinkedIn/Glassdoor, real company listings with logos, job search with filters, kanban application tracker, and analytics charts.",
+  "features": [
+    "Role-based login (Job Seeker, Employer, Admin)",
+    "Job seeker dashboard with stats and job feed",
+    "Employer dashboard with job posting and applicant tracker",
+    "Admin panel with analytics charts and user management",
+    "Global job search with live filters",
+    "Kanban application tracker",
+    "Profile pages with image uploads",
+    "Real company names and logos in listings"
+  ],
+  "category": "productivity",
+  "tags": [
+    "job-portal",
+    "recruitment",
+    "dark-theme",
+    "kanban",
+    "dashboard",
+    "role-based-access"
+  ],
+  "last_updated": "2026-04-19T12:36:29.889Z"
+}

@@ -1,0 +1,199 @@
+type UserPublic = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: UserId;
+   isActive: bool;
+   name: text;
+   role: Role;
+ };
+type UserId = principal;
+type UpdateUserRequest = 
+ record {
+   email: opt text;
+   isActive: opt bool;
+   name: opt text;
+ };
+type UpdateSeekerProfileRequest = 
+ record {
+   bio: opt text;
+   location: opt text;
+   resumeUrl: opt text;
+   skills: opt vec text;
+ };
+type UpdateJobRequest = 
+ record {
+   category: opt text;
+   description: opt text;
+   jobType: opt JobType;
+   location: opt text;
+   salaryMax: opt nat;
+   salaryMin: opt nat;
+   status: opt JobStatus;
+   title: opt text;
+ };
+type UpdateEmployerProfileRequest = 
+ record {
+   companyDescription: opt text;
+   companyLogo: opt text;
+   companyName: opt text;
+   location: opt text;
+   website: opt text;
+ };
+type UpdateApplicationRequest = 
+ record {
+   notes: opt text;
+   status: opt ApplicationStatus;
+ };
+type Timestamp = int;
+type SeekerProfilePublic = 
+ record {
+   bio: text;
+   location: text;
+   resumeUrl: text;
+   skills: vec text;
+   userId: UserId;
+ };
+type SavedJob = 
+ record {
+   jobId: JobId;
+   savedAt: Timestamp;
+   seekerId: UserId;
+ };
+type Role = 
+ variant {
+   Admin;
+   Employer;
+   JobSeeker;
+ };
+type RegisterRequest = 
+ record {
+   email: text;
+   name: text;
+   role: Role;
+ };
+type JobType = 
+ variant {
+   FullTime;
+   PartTime;
+   Remote;
+ };
+type JobStatus = 
+ variant {
+   Active;
+   Closed;
+ };
+type JobPublic = 
+ record {
+   category: text;
+   company: text;
+   companyLogo: text;
+   description: text;
+   employerId: UserId;
+   id: JobId;
+   jobType: JobType;
+   location: text;
+   postedAt: Timestamp;
+   salaryMax: nat;
+   salaryMin: nat;
+   status: JobStatus;
+   title: text;
+ };
+type JobId = nat;
+type JobFilter = 
+ record {
+   category: opt text;
+   jobType: opt JobType;
+   location: opt text;
+   searchText: opt text;
+   status: opt JobStatus;
+ };
+type EmployerProfilePublic = 
+ record {
+   companyDescription: text;
+   companyLogo: text;
+   companyName: text;
+   location: text;
+   userId: UserId;
+   website: text;
+ };
+type CreateJobRequest = 
+ record {
+   category: text;
+   company: text;
+   companyLogo: text;
+   description: text;
+   jobType: JobType;
+   location: text;
+   salaryMax: nat;
+   salaryMin: nat;
+   title: text;
+ };
+type CategoryId = nat;
+type Category = 
+ record {
+   id: CategoryId;
+   name: text;
+ };
+type ApplyRequest = record {jobId: JobId;};
+type ApplicationStatus = 
+ variant {
+   Applied;
+   Hired;
+   Interviewed;
+   Offered;
+   Rejected;
+   Reviewed;
+ };
+type ApplicationPublic = 
+ record {
+   appliedAt: Timestamp;
+   id: ApplicationId;
+   jobId: JobId;
+   notes: text;
+   seekerId: UserId;
+   status: ApplicationStatus;
+   updatedAt: Timestamp;
+ };
+type ApplicationId = nat;
+type AdminStats = 
+ record {
+   applicationsByStatus: vec record {
+                               text;
+                               nat;
+                             };
+   totalApplications: nat;
+   totalJobs: nat;
+   totalUsers: nat;
+ };
+service : {
+  applyForJob: (req: ApplyRequest) -> (ApplicationPublic);
+  closeJob: (id: JobId) -> (bool);
+  createJob: (req: CreateJobRequest) -> (JobPublic);
+  deactivateUser: (id: UserId) -> (bool);
+  getAdminStats: () -> (AdminStats) query;
+  getEmployerProfile: (userId: UserId) -> (opt EmployerProfilePublic) query;
+  getJob: (id: JobId) -> (opt JobPublic) query;
+  getJobApplications: (jobId: JobId) -> (vec ApplicationPublic) query;
+  getMyApplications: () -> (vec ApplicationPublic) query;
+  getMyJobs: () -> (vec JobPublic) query;
+  getMyProfile: () -> (opt UserPublic) query;
+  getMySavedJobs: () -> (vec SavedJob) query;
+  getSeekerProfile: (userId: UserId) -> (opt SeekerProfilePublic) query;
+  getUserById: (id: UserId) -> (opt UserPublic) query;
+  listActiveJobs: () -> (vec JobPublic) query;
+  listCategories: () -> (vec Category) query;
+  listUsers: () -> (vec UserPublic) query;
+  registerUser: (req: RegisterRequest) -> (UserPublic);
+  saveJob: (jobId: JobId) -> (bool);
+  searchJobs: (filter: JobFilter) -> (vec JobPublic) query;
+  unsaveJob: (jobId: JobId) -> (bool);
+  updateApplication: (id: ApplicationId, req: UpdateApplicationRequest) ->
+   (opt ApplicationPublic);
+  updateJob: (id: JobId, req: UpdateJobRequest) -> (opt JobPublic);
+  updateUser: (req: UpdateUserRequest) -> (opt UserPublic);
+  upsertEmployerProfile: (req: UpdateEmployerProfileRequest) ->
+   (EmployerProfilePublic);
+  upsertSeekerProfile: (req: UpdateSeekerProfileRequest) ->
+   (SeekerProfilePublic);
+}
